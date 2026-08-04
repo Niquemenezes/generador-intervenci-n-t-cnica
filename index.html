@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#171717" />
+  <title>SW Studio · Dossier técnico</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="SW Studio, inicio">SW <span>STUDIO</span></a>
+    <span class="eyebrow">Dossier de intervención</span>
+    <button class="outline-button" id="printButton" type="button">Imprimir / PDF</button>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <p class="kicker">ESTUDIO DE DETAILING · MÁLAGA</p>
+      <h1>Un informe que hace visible el valor de cada intervención.</h1>
+      <p>Completa la ficha, añade las pruebas que quieras y genera una presentación lista para entregar en tu sobre negro.</p>
+    </section>
+
+    <section class="workspace">
+      <form id="dossierForm" class="form-card">
+        <div class="section-title"><span>01</span><h2>Vehículo y cliente</h2></div>
+        <div class="grid two">
+          <label>Cliente<input name="cliente" required placeholder="Nombre del cliente" /></label>
+          <label>Vehículo<input name="vehiculo" required placeholder="Marca, modelo y versión" /></label>
+          <label>Matrícula<input name="matricula" placeholder="0000 ABC" /></label>
+          <label>Kilometraje<input name="kilometraje" placeholder="Ej. 20.171 km" /></label>
+          <label>Fecha de entrada<input name="fechaEntrada" type="date" /></label>
+          <label>Fecha de entrega<input name="fechaEntrega" type="date" /></label>
+        </div>
+
+        <div class="section-title"><span>02</span><h2>Diagnóstico y trabajo</h2></div>
+        <label>Estado inicial<textarea name="diagnostico" rows="4" placeholder="Describe el estado del vehículo y los defectos encontrados."></textarea></label>
+        <div class="grid two">
+          <label>Espesor inicial<input name="espesorInicial" placeholder="Ej. 116 μm" /></label>
+          <label>Brillo inicial<input name="brilloInicial" placeholder="Ej. 67 GU" /></label>
+          <label>Espesor final<input name="espesorFinal" placeholder="Ej. 116 μm" /></label>
+          <label>Brillo final<input name="brilloFinal" placeholder="Ej. 91 GU" /></label>
+        </div>
+        <label>Intervención realizada<textarea name="intervencion" rows="4" placeholder="Lavado técnico, descontaminación, corrección, protección…"></textarea></label>
+        <label>Resultado y recomendaciones<textarea name="resultado" rows="4" placeholder="Acabado final, protección aplicada y pautas de mantenimiento."></textarea></label>
+
+        <div class="section-title"><span>03</span><h2>Evidencias visuales <em>opcionales</em></h2></div>
+        <p class="helper">Añade únicamente las pruebas que aporten valor: microscopio, glossómetro, espectrofotómetro o detalle final.</p>
+        <div class="photo-grid">
+          <label class="upload">Microscopio<input type="file" accept="image/*" data-caption="Microscopio · Estado de la pintura" /></label>
+          <label class="upload">Glossómetro<input type="file" accept="image/*" data-caption="Glossómetro · Lectura de brillo" /></label>
+          <label class="upload">Espectrofotómetro<input type="file" accept="image/*" data-caption="Espectrofotómetro · Control de color" /></label>
+          <label class="upload">Detalle final<input type="file" accept="image/*" data-caption="Detalle · Acabado final" /></label>
+        </div>
+        <button class="primary-button" type="submit">Actualizar dossier</button>
+      </form>
+
+      <aside class="preview-shell" aria-live="polite">
+        <article class="dossier" id="printArea">
+          <div class="cover">
+            <div class="cover-head"><span class="logo">SW STUDIO</span><span>INTERVENCIÓN TÉCNICA</span></div>
+            <div class="cover-copy">
+              <p class="kicker gold">DOSSIER PRIVADO</p>
+              <h2 id="pVehiculo">Vehículo</h2>
+              <p id="pCliente">Cliente</p>
+            </div>
+            <dl class="vehicle-data">
+              <div><dt>Matrícula</dt><dd id="pMatricula">—</dd></div>
+              <div><dt>Kilometraje</dt><dd id="pKilometraje">—</dd></div>
+              <div><dt>Entrada</dt><dd id="pEntrada">—</dd></div>
+              <div><dt>Entrega</dt><dd id="pEntrega">—</dd></div>
+            </dl>
+          </div>
+          <div class="inside">
+            <p class="kicker">01 · VALORACIÓN TÉCNICA</p>
+            <h3>Inspección inicial</h3>
+            <p id="pDiagnostico" class="body-copy">La valoración técnica aparecerá aquí.</p>
+            <div class="measurement-row">
+              <div><small>ESPESOR</small><strong id="pEspesor">—</strong><span id="pEspesorFinal"></span></div>
+              <div><small>BRILLO 60°</small><strong id="pBrillo">—</strong><span id="pBrilloFinal"></span></div>
+            </div>
+            <p class="kicker">02 · INTERVENCIÓN</p>
+            <h3>Proceso realizado</h3>
+            <p id="pIntervencion" class="body-copy">Los trabajos realizados aparecerán aquí.</p>
+            <p class="kicker">03 · RESULTADO</p>
+            <h3>Entrega y mantenimiento</h3>
+            <p id="pResultado" class="body-copy">El resultado final y las recomendaciones aparecerán aquí.</p>
+            <section id="photoSection" class="evidence" hidden>
+              <p class="kicker">EVIDENCIA TÉCNICA</p>
+              <div id="photoOutput" class="evidence-grid"></div>
+            </section>
+            <footer>SW STUDIO · Dossier de intervención técnica</footer>
+          </div>
+        </article>
+      </aside>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
