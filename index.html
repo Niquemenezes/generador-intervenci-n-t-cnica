@@ -4,25 +4,54 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#171717" />
-  <title>SW Studio · Dossier técnico</title>
+  <title>SW Studio · Generador documental</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#inicio" aria-label="SW Studio, inicio">SW <span>STUDIO</span></a>
-    <span class="eyebrow">Dossier de intervención</span>
-    <button class="outline-button" id="printButton" type="button">Imprimir / PDF</button>
+    <a class="brand" href="#inicio" aria-label="SW Studio, inicio">
+      <img src="sw studio blanco.png" alt="" />
+      <span class="visually-hidden">SW Studio</span>
+    </a>
+    <span class="eyebrow" id="modeLabel">Panel principal</span>
+    <button class="outline-button ghost" id="homeButton" type="button" hidden>Inicio</button>
+    <button class="outline-button ghost" id="editButton" type="button" hidden>Editar</button>
+    <button class="outline-button" id="printButton" type="button" hidden>Imprimir / PDF</button>
   </header>
 
   <main id="inicio">
-    <section class="hero">
+    <section class="mode-panel" id="modePanel">
+      <div class="mode-intro">
+        <p class="kicker gold">SW STUDIO · GENERADOR</p>
+        <h1>Elige el documento que quieres preparar.</h1>
+      </div>
+      <div class="mode-grid" role="list">
+        <button class="mode-card" type="button" data-mode="presupuesto" role="listitem">
+          <span>01</span>
+          <strong>Presupuesto</strong>
+          <small>Propuesta editable con partidas, inversión estimada, observaciones y cierre.</small>
+        </button>
+        <button class="mode-card" type="button" data-mode="orden" role="listitem">
+          <span>02</span>
+          <strong>Orden de trabajo</strong>
+          <small>Ficha interna para el técnico con las tareas, productos y instrucciones de cada vehículo.</small>
+        </button>
+        <button class="mode-card" type="button" data-mode="dossier" role="listitem">
+          <span>03</span>
+          <strong>Dossier de intervención técnica</strong>
+          <small>Ficha del vehículo, diagnóstico, proceso, evidencias y entrega final.</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="hero app-view" id="dossierHero" hidden>
       <p class="kicker">ESTUDIO DE DETAILING · MÁLAGA</p>
       <h1>Un informe que hace visible el valor de cada intervención.</h1>
       <p>Completa la ficha, añade las pruebas que quieras y genera una presentación lista para entregar en tu sobre negro.</p>
     </section>
 
-    <section class="workspace">
+    <section class="workspace app-view" id="dossierWorkspace" hidden>
       <form id="dossierForm" class="form-card">
         <div class="section-title"><span>01</span><h2>Vehículo y cliente</h2></div>
         <div class="grid two">
@@ -36,11 +65,18 @@
 
         <div class="section-title"><span>02</span><h2>Diagnóstico y trabajo</h2></div>
         <label>Estado inicial<textarea name="diagnostico" rows="4" placeholder="Describe el estado del vehículo y los defectos encontrados."></textarea></label>
-        <div class="grid two">
-          <label>Espesor inicial<input name="espesorInicial" placeholder="Ej. 116 μm" /></label>
-          <label>Brillo inicial<input name="brilloInicial" placeholder="Ej. 67 GU" /></label>
-          <label>Espesor final<input name="espesorFinal" placeholder="Ej. 116 μm" /></label>
-          <label>Brillo final<input name="brilloFinal" placeholder="Ej. 91 GU" /></label>
+        <p class="helper">Registra las lecturas iniciales y finales en los puntos principales del coche: espesor en μm y brillo a 60° en GU.</p>
+        <div class="reading-table form-reading-table">
+          <div class="reading-head"><span>Sitio</span><span>Inicial espesor</span><span>Inicial brillo</span><span>Final espesor</span><span>Final brillo</span></div>
+          <div class="reading-row"><strong>Capó</strong><input name="capoEspesorInicial" placeholder="116 μm" /><input name="capoBrilloInicial" placeholder="67 GU" /><input name="capoEspesorFinal" placeholder="116 μm" /><input name="capoBrilloFinal" placeholder="91 GU" /></div>
+          <div class="reading-row"><strong>Techo</strong><input name="techoEspesorInicial" placeholder="112 μm" /><input name="techoBrilloInicial" placeholder="62 GU" /><input name="techoEspesorFinal" placeholder="112 μm" /><input name="techoBrilloFinal" placeholder="88 GU" /></div>
+          <div class="reading-row"><strong>Portón</strong><input name="portonEspesorInicial" placeholder="120 μm" /><input name="portonBrilloInicial" placeholder="64 GU" /><input name="portonEspesorFinal" placeholder="119 μm" /><input name="portonBrilloFinal" placeholder="90 GU" /></div>
+          <div class="reading-row"><strong>Puerta izq.</strong><input name="puertaIzqEspesorInicial" placeholder="118 μm" /><input name="puertaIzqBrilloInicial" placeholder="66 GU" /><input name="puertaIzqEspesorFinal" placeholder="117 μm" /><input name="puertaIzqBrilloFinal" placeholder="92 GU" /></div>
+          <div class="reading-row"><strong>Puerta der.</strong><input name="puertaDerEspesorInicial" placeholder="117 μm" /><input name="puertaDerBrilloInicial" placeholder="65 GU" /><input name="puertaDerEspesorFinal" placeholder="117 μm" /><input name="puertaDerBrilloFinal" placeholder="91 GU" /></div>
+          <div class="reading-row"><strong>Aleta del. izq.</strong><input name="aletaDelIzqEspesorInicial" placeholder="110 μm" /><input name="aletaDelIzqBrilloInicial" placeholder="65 GU" /><input name="aletaDelIzqEspesorFinal" placeholder="110 μm" /><input name="aletaDelIzqBrilloFinal" placeholder="89 GU" /></div>
+          <div class="reading-row"><strong>Aleta del. der.</strong><input name="aletaDelDerEspesorInicial" placeholder="111 μm" /><input name="aletaDelDerBrilloInicial" placeholder="64 GU" /><input name="aletaDelDerEspesorFinal" placeholder="111 μm" /><input name="aletaDelDerBrilloFinal" placeholder="89 GU" /></div>
+          <div class="reading-row"><strong>Aleta tras. izq.</strong><input name="aletaTrasIzqEspesorInicial" placeholder="114 μm" /><input name="aletaTrasIzqBrilloInicial" placeholder="63 GU" /><input name="aletaTrasIzqEspesorFinal" placeholder="114 μm" /><input name="aletaTrasIzqBrilloFinal" placeholder="88 GU" /></div>
+          <div class="reading-row"><strong>Aleta tras. der.</strong><input name="aletaTrasDerEspesorInicial" placeholder="113 μm" /><input name="aletaTrasDerBrilloInicial" placeholder="63 GU" /><input name="aletaTrasDerEspesorFinal" placeholder="113 μm" /><input name="aletaTrasDerBrilloFinal" placeholder="88 GU" /></div>
         </div>
         <label>Intervención realizada<textarea name="intervencion" rows="4" placeholder="Lavado técnico, descontaminación, corrección, protección…"></textarea></label>
         <label>Resultado y recomendaciones<textarea name="resultado" rows="4" placeholder="Acabado final, protección aplicada y pautas de mantenimiento."></textarea></label>
@@ -48,18 +84,24 @@
         <div class="section-title"><span>03</span><h2>Evidencias visuales <em>opcionales</em></h2></div>
         <p class="helper">Añade únicamente las pruebas que aporten valor: microscopio, glossómetro, espectrofotómetro o detalle final.</p>
         <div class="photo-grid">
-          <label class="upload">Microscopio<input type="file" accept="image/*" data-caption="Microscopio · Estado de la pintura" /></label>
-          <label class="upload">Glossómetro<input type="file" accept="image/*" data-caption="Glossómetro · Lectura de brillo" /></label>
-          <label class="upload">Espectrofotómetro<input type="file" accept="image/*" data-caption="Espectrofotómetro · Control de color" /></label>
-          <label class="upload">Detalle final<input type="file" accept="image/*" data-caption="Detalle · Acabado final" /></label>
+          <label class="upload">Microscopio<input type="file" accept="image/*" data-slot="microscopio" data-caption="Microscopio · Estado de la pintura" /></label>
+          <label class="upload">Glossómetro<input type="file" accept="image/*" data-slot="glossometro" data-caption="Glossómetro · Lectura de brillo" /></label>
+          <label class="upload">Espectrofotómetro<input type="file" accept="image/*" data-slot="espectrofotometro" data-caption="Espectrofotómetro · Control de color" /></label>
+          <label class="upload">Detalle final<input type="file" accept="image/*" data-slot="detalle" data-caption="Detalle · Acabado final" /></label>
         </div>
+        <div id="photoEditor" class="photo-editor" hidden></div>
         <button class="primary-button" type="submit">Actualizar dossier</button>
       </form>
 
       <aside class="preview-shell" aria-live="polite">
         <article class="dossier" id="printArea">
           <div class="cover">
-            <div class="cover-head"><span class="logo">SW STUDIO</span><span>INTERVENCIÓN TÉCNICA</span></div>
+            <div class="cover-head">
+              <span class="cover-logo-frame">
+                <img class="cover-logo" src="sw studio negro.png" alt="SW Studio" />
+              </span>
+              <span>INTERVENCIÓN TÉCNICA</span>
+            </div>
             <div class="cover-copy">
               <p class="kicker gold">DOSSIER PRIVADO</p>
               <h2 id="pVehiculo">Vehículo</h2>
@@ -76,10 +118,7 @@
             <p class="kicker">01 · VALORACIÓN TÉCNICA</p>
             <h3>Inspección inicial</h3>
             <p id="pDiagnostico" class="body-copy">La valoración técnica aparecerá aquí.</p>
-            <div class="measurement-row">
-              <div><small>ESPESOR</small><strong id="pEspesor">—</strong><span id="pEspesorFinal"></span></div>
-              <div><small>BRILLO 60°</small><strong id="pBrillo">—</strong><span id="pBrilloFinal"></span></div>
-            </div>
+            <div class="measurement-table" id="pReadings"></div>
             <p class="kicker">02 · INTERVENCIÓN</p>
             <h3>Proceso realizado</h3>
             <p id="pIntervencion" class="body-copy">Los trabajos realizados aparecerán aquí.</p>
@@ -91,6 +130,223 @@
               <div id="photoOutput" class="evidence-grid"></div>
             </section>
             <footer>SW STUDIO · Dossier de intervención técnica</footer>
+          </div>
+        </article>
+      </aside>
+    </section>
+
+    <section class="workspace app-view" id="budgetWorkspace" hidden>
+      <form id="budgetForm" class="form-card">
+        <div class="section-title"><span>01</span><h2>Proyecto</h2></div>
+        <div class="grid two">
+          <label>Proyecto<input name="proyecto" value="SWS-04" /></label>
+          <label>Vehículo<input name="vehiculo" value="BMW 730i - 1994 - E38" /></label>
+        </div>
+        <label>Subtítulo<input name="subtitulo" value="Un espacio privado para automóviles especiales." /></label>
+
+        <div class="section-title"><span>02</span><h2>Introducción</h2></div>
+        <label>Texto de introducción<textarea name="introduccion" rows="7">Agradecemos la confianza depositada en SW Studio para la valoración estética de este BMW 730i V8 de 1994 (E38).
+
+Tras la primera inspección visual realizada en nuestras instalaciones, se aprecia un vehículo con una base muy interesante y un elevado potencial de recuperación estética.
+
+El objetivo de esta intervención no consiste en transformar el automóvil, sino en devolverle la presencia, la coherencia y la calidad visual propias de un vehículo de su categoría, respetando en todo momento su originalidad y su historia.
+
+La siguiente propuesta recoge las actuaciones recomendadas para esta primera fase de recuperación estética exterior.</textarea></label>
+
+        <div class="section-title"><span>03</span><h2>Lecturas iniciales</h2></div>
+        <p class="helper">Estado de la pintura antes de la intervención — espesor en μm, brillo a 60° en GU.</p>
+        <div class="reading-table init-only form-reading-table">
+          <div class="reading-head"><span>Sitio</span><span>Espesor inicial</span><span>Brillo inicial</span></div>
+          <div class="reading-row"><strong>Capó</strong><input name="capoEspesorInicial" placeholder="116 μm" /><input name="capoBrilloInicial" placeholder="67 GU" /></div>
+          <div class="reading-row"><strong>Techo</strong><input name="techoEspesorInicial" placeholder="112 μm" /><input name="techoBrilloInicial" placeholder="62 GU" /></div>
+          <div class="reading-row"><strong>Portón</strong><input name="portonEspesorInicial" placeholder="120 μm" /><input name="portonBrilloInicial" placeholder="64 GU" /></div>
+          <div class="reading-row"><strong>Puerta izq.</strong><input name="puertaIzqEspesorInicial" placeholder="118 μm" /><input name="puertaIzqBrilloInicial" placeholder="66 GU" /></div>
+          <div class="reading-row"><strong>Puerta der.</strong><input name="puertaDerEspesorInicial" placeholder="117 μm" /><input name="puertaDerBrilloInicial" placeholder="65 GU" /></div>
+          <div class="reading-row"><strong>Aleta del. izq.</strong><input name="aletaDelIzqEspesorInicial" placeholder="110 μm" /><input name="aletaDelIzqBrilloInicial" placeholder="65 GU" /></div>
+          <div class="reading-row"><strong>Aleta del. der.</strong><input name="aletaDelDerEspesorInicial" placeholder="111 μm" /><input name="aletaDelDerBrilloInicial" placeholder="64 GU" /></div>
+          <div class="reading-row"><strong>Aleta tras. izq.</strong><input name="aletaTrasIzqEspesorInicial" placeholder="114 μm" /><input name="aletaTrasIzqBrilloInicial" placeholder="63 GU" /></div>
+          <div class="reading-row"><strong>Aleta tras. der.</strong><input name="aletaTrasDerEspesorInicial" placeholder="113 μm" /><input name="aletaTrasDerBrilloInicial" placeholder="63 GU" /></div>
+        </div>
+
+        <div class="section-title"><span>04</span><h2>Partidas</h2></div>
+        <div class="budget-items">
+          <fieldset>
+            <legend>Capó</legend>
+            <textarea name="capoTexto" rows="4">Se propone la reparación de los desperfectos existentes y su posterior repintado mediante sistema profesional de colorimetría informatizada PPG, garantizando la máxima fidelidad respecto al acabado original del vehículo.</textarea>
+            <label>Inversión estimada<input name="capoPrecio" value="350€" /></label>
+          </fieldset>
+          <fieldset>
+            <legend>Portón del maletero</legend>
+            <textarea name="portonTexto" rows="4">Reparación de desperfectos y repintado completo utilizando el mismo sistema profesional de colorimetría PPG para asegurar la uniformidad cromática del conjunto.</textarea>
+            <label>Inversión estimada<input name="portonPrecio" value="250€" /></label>
+          </fieldset>
+          <fieldset>
+            <legend>Acabados originales</legend>
+            <textarea name="acabadosTexto" rows="5">El vehículo equipa de origen un revestimiento antigravilla en los bajos laterales y determinadas zonas inferiores de la carrocería.
+
+Con el paso del tiempo dicho acabado ha perdido uniformidad.
+
+Se propone la preparación de superficies y la aplicación de un nuevo revestimiento en gris antracita o negro satinado, reproduciendo el aspecto original de fábrica y devolviendo continuidad visual al conjunto.</textarea>
+            <label>Inversión estimada<input name="acabadosPrecio" value="350€" /></label>
+          </fieldset>
+          <fieldset>
+            <legend>Acabado de pintura</legend>
+            <textarea name="pinturaTexto" rows="5">La pintura presenta defectos superficiales acumulados durante años de uso que afectan notablemente a la profundidad del color y a la calidad del reflejo.
+
+Se recomienda una corrección completa mediante sistema homologado Rupes BigFoot DA, recuperando brillo, definición y uniformidad sin comprometer la integridad de la pintura y respetando los márgenes que nos imponen las mediciones de micraje.</textarea>
+            <label>Inversión estimada<input name="pinturaPrecio" value="600€" /></label>
+          </fieldset>
+        </div>
+
+        <div class="section-title"><span>05</span><h2>Cierre</h2></div>
+        <label>Elementos pendientes<textarea name="pendientes" rows="5">Durante la valoración inicial también se han detectado diversos elementos cuya sustitución contribuirá a completar la recuperación estética del vehículo.
+
+• Sustitución de ambos pilotos traseros, actualmente agrietados.
+• Localización de la moldura lateral cromada ausente.
+
+Ambos componentes serán buscados en el mercado de recambio original y desguaces especializados. Su valoración económica se incorporará al proyecto una vez confirmada la disponibilidad de los repuestos.</textarea></label>
+        <label>Recomendación técnica<textarea name="recomendacion" rows="5">Una vez concluida esta primera fase de recuperación estética exterior, recomendamos la aplicación de un sistema de protección cerámica adaptado al estado final del vehículo.
+
+Esta intervención permitirá conservar el acabado alcanzado, facilitar las labores de mantenimiento y minimizar el deterioro provocado por el uso y el paso del tiempo.
+
+La elección del sistema de protección se realizará una vez finalizados todos los trabajos de recuperación.</textarea></label>
+        <label>Resumen final<textarea name="resumen" rows="5">La presente propuesta constituye la primera fase de un proyecto orientado a recuperar la presencia y la coherencia estética de este BMW 730i V8, respetando siempre su configuración original y el carácter que lo convierte en un automóvil tan especial.
+
+Cada intervención será realizada siguiendo los estándares de calidad de SW Studio, documentando cada etapa del proceso para garantizar la máxima trazabilidad y el cuidado que merece un vehículo de estas características. Todos los procesos realizados quedarán registrados en nuestro informe de intervención para garantizar el registro de todas las intervenciones realizadas y se entregarán por escrito al final del proyecto.</textarea></label>
+        <div class="grid two">
+          <label>Total<input name="total" value="1.550€" /></label>
+          <label>Elaborado por<input name="autor" value="Alejandro Ferrer" /></label>
+        </div>
+        <label>Observaciones<textarea name="observaciones" rows="4">Los elementos pendientes de localización (pilotos traseros y moldura lateral cromada) no se incluyen en la presente valoración al depender de la disponibilidad de recambios originales, la fabricación interna mediante impresión 3D o la reconstrucción con acabado similar al OEM.</textarea></label>
+        <button class="primary-button" type="submit">Actualizar presupuesto</button>
+      </form>
+
+      <aside class="preview-shell" aria-live="polite">
+        <article class="budget-doc">
+          <div class="budget-cover">
+            <span class="cover-logo-frame">
+              <img class="cover-logo" src="sw studio negro.png" alt="SW Studio" />
+            </span>
+            <p id="bSubtitulo">Un espacio privado para automóviles especiales.</p>
+            <h2>Proyecto de intervención</h2>
+            <strong id="bProyecto">Proyecto: SWS-04</strong>
+            <p id="bVehiculo">BMW 730i - 1994 - E38</p>
+          </div>
+          <div class="budget-pages">
+            <section>
+              <p class="kicker gold">INTRODUCCIÓN</p>
+              <p id="bIntroduccion" class="body-copy"></p>
+            </section>
+            <section id="bReadingsSection" hidden>
+              <p class="kicker gold">LECTURAS INICIALES</p>
+              <div class="measurement-table init-only" id="bReadings"></div>
+            </section>
+            <section>
+              <p class="kicker gold">RECUPERACIÓN DE LA CARROCERÍA</p>
+              <div class="budget-line"><h3>Capó</h3><p id="bCapoTexto"></p><span id="bCapoPrecio"></span></div>
+              <div class="budget-line"><h3>Portón del maletero</h3><p id="bPortonTexto"></p><span id="bPortonPrecio"></span></div>
+            </section>
+            <section>
+              <p class="kicker gold">RECUPERACIÓN DE LOS ACABADOS ORIGINALES</p>
+              <div class="budget-line"><p id="bAcabadosTexto"></p><span id="bAcabadosPrecio"></span></div>
+            </section>
+            <section>
+              <p class="kicker gold">RECUPERACIÓN DEL ACABADO DE LA PINTURA</p>
+              <div class="budget-line"><p id="bPinturaTexto"></p><span id="bPinturaPrecio"></span></div>
+            </section>
+            <section>
+              <p class="kicker gold">ELEMENTOS PENDIENTES DE LOCALIZACIÓN</p>
+              <p id="bPendientes" class="body-copy"></p>
+            </section>
+            <section>
+              <p class="kicker gold">RECOMENDACIÓN TÉCNICA</p>
+              <p id="bRecomendacion" class="body-copy"></p>
+            </section>
+            <section>
+              <p class="kicker gold">RESTAURACIÓN ESTÉTICA EXTERIOR DEL CONJUNTO</p>
+              <p id="bResumen" class="body-copy"></p>
+              <div class="budget-total"><span>Inversión estimada para la primera fase</span><strong id="bTotal">1.550€</strong></div>
+            </section>
+            <section>
+              <p class="kicker gold">OBSERVACIONES</p>
+              <p id="bObservaciones" class="body-copy"></p>
+              <footer><span>Elaborado por: <strong id="bAutor">Alejandro Ferrer</strong></span><span>SW Studio</span></footer>
+            </section>
+          </div>
+        </article>
+      </aside>
+    </section>
+
+    <section class="workspace app-view" id="ordenWorkspace" hidden>
+      <form id="ordenForm" class="form-card">
+        <div class="section-title"><span>01</span><h2>Vehículo y técnico</h2></div>
+        <div class="grid two">
+          <label>Cliente<input name="cliente" placeholder="Nombre del cliente" /></label>
+          <label>Vehículo<input name="vehiculo" placeholder="Marca, modelo y versión" /></label>
+          <label>Matrícula<input name="matricula" placeholder="0000 ABC" /></label>
+          <label>Color<input name="color" placeholder="Ej. Azul marino metalizado" /></label>
+          <label>Kilometraje<input name="kilometraje" placeholder="Ej. 50.000 km" /></label>
+          <label>Técnico asignado<input name="tecnico" placeholder="Nombre del técnico" /></label>
+          <label>Fecha de entrada<input name="fechaEntrada" type="date" /></label>
+          <label>Fecha límite de entrega<input name="fechaEntrega" type="date" /></label>
+        </div>
+        <label>Prioridad<select name="prioridad"><option value="normal">Normal</option><option value="urgente">Urgente</option></select></label>
+
+        <div class="section-title"><span>02</span><h2>Tareas a realizar</h2></div>
+        <div id="ordenTaskEditorList" class="orden-task-editor-list"></div>
+        <button type="button" class="small-button" id="addOrdenTask" style="margin-bottom:20px">+ Añadir tarea</button>
+
+        <div class="section-title"><span>03</span><h2>Notas para el técnico</h2></div>
+        <label>Observaciones<textarea name="notas" rows="4" placeholder="Instrucciones especiales, cuidados específicos, preferencias del cliente..."></textarea></label>
+
+        <button class="primary-button" type="submit">Actualizar orden</button>
+      </form>
+
+      <aside class="preview-shell" aria-live="polite">
+        <article class="orden-doc">
+          <div class="orden-header">
+            <span class="cover-logo-frame">
+              <img class="cover-logo" src="sw studio negro.png" alt="SW Studio" />
+            </span>
+            <div class="orden-title-block">
+              <h2>Orden de trabajo</h2>
+              <small>SW STUDIO · TALLER</small>
+            </div>
+          </div>
+          <div class="orden-body">
+            <div class="orden-info-grid">
+              <div class="orden-info-col">
+                <dl>
+                  <dt>Vehículo</dt><dd id="oVehiculo">—</dd>
+                  <dt>Matrícula</dt><dd id="oMatricula">—</dd>
+                  <dt>Color</dt><dd id="oColor">—</dd>
+                  <dt>Kilometraje</dt><dd id="oKilometraje">—</dd>
+                </dl>
+              </div>
+              <div class="orden-info-col">
+                <dl>
+                  <dt>Cliente</dt><dd id="oCliente">—</dd>
+                  <dt>Técnico</dt><dd id="oTecnico">—</dd>
+                  <dt>Entrada</dt><dd id="oEntrada">—</dd>
+                  <dt>Entrega</dt><dd id="oEntrega">—</dd>
+                </dl>
+              </div>
+            </div>
+            <div class="orden-priority-row">
+              <span class="orden-priority-label">Prioridad</span>
+              <span class="orden-badge" id="oPrioridadNormal">Normal</span>
+              <span class="orden-badge" id="oPrioridadUrgente">Urgente</span>
+            </div>
+            <p class="orden-section-label">Tareas</p>
+            <div id="oTaskList"></div>
+            <div class="orden-notes-section">
+              <p class="orden-section-label">Notas y observaciones</p>
+              <p id="oNotas" class="orden-notes-text"></p>
+            </div>
+            <div class="orden-sign-row">
+              <div class="orden-sign-slot">Recibido por técnico<span>Firma</span></div>
+              <div class="orden-sign-slot">Entregado<span>Fecha y firma</span></div>
+            </div>
           </div>
         </article>
       </aside>
