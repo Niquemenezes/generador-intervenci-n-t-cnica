@@ -2,6 +2,7 @@ const form = document.querySelector("#dossierForm");
 const budgetForm = document.querySelector("#budgetForm");
 const modePanel = document.querySelector("#modePanel");
 const modeLabel = document.querySelector("#modeLabel");
+const docSwitch = document.querySelector("#docSwitch");
 const homeButton = document.querySelector("#homeButton");
 const editButton = document.querySelector("#editButton");
 const printButton = document.querySelector("#printButton");
@@ -28,6 +29,8 @@ function showMode(mode) {
   document.body.dataset.mode = mode;
   modePanel.hidden = mode !== "home";
   appViews.forEach((view) => view.hidden = true);
+  docSwitch.hidden = mode === "home";
+  docSwitch.querySelectorAll("button").forEach((button) => button.classList.toggle("is-active", button.dataset.mode === mode));
   homeButton.hidden = mode === "home";
   editButton.hidden = mode === "home";
   printButton.hidden = mode === "home";
@@ -437,7 +440,7 @@ document.querySelectorAll('input[type="file"]').forEach((input) => input.addEven
   photoItems.push(nextItem);
   updatePhotos();
 }));
-document.querySelectorAll(".mode-card").forEach((button) => button.addEventListener("click", () => showMode(button.dataset.mode)));
+document.querySelectorAll(".mode-card, .doc-switch button").forEach((button) => button.addEventListener("click", () => showMode(button.dataset.mode)));
 homeButton.addEventListener("click", () => showMode("home"));
 editButton.addEventListener("click", () => {
   const target = document.body.dataset.mode === "presupuesto" ? budgetForm : form;
